@@ -66,7 +66,7 @@
           "required": true,
           "schema": {
             "type": "integer",
-            "format": "int64"
+            "format": "int32"
           }
         }
       ],
@@ -144,15 +144,18 @@
           },
           "dept": {
             "type": "string",
-            "maxLength": 80
+            "maxLength": 80,
+            "minLength": 1
           },
           "email": {
             "type": "string",
-            "format": "email"
+            "format": "email",
+            "maxLength": 200
           },
           "dob": {
             "type": "string",
-            "format": "date"
+            "format": "date",
+            "description": "A date before today."
           }
         },
         "required": [
@@ -167,7 +170,7 @@
         "properties": {
           "id": {
             "type": "integer",
-            "format": "int64"
+            "format": "int32"
           },
           "name": {
             "type": "string",
@@ -176,15 +179,18 @@
           },
           "dept": {
             "type": "string",
-            "maxLength": 80
+            "maxLength": 80,
+            "minLength": 1
           },
           "email": {
             "type": "string",
-            "format": "email"
+            "format": "email",
+            "maxLength": 200
           },
           "dob": {
             "type": "string",
-            "format": "date"
+            "format": "date",
+            "description": "A date before today."
           }
         }
       }

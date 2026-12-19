@@ -14,3 +14,19 @@ jobs:
           cache: maven
           cache-dependency-path: pom.xml
       - run: mvn -B --no-transfer-progress verify
+      - name: Test HTTP requests against the packaged application
+        run: |
+          java -jar target/*.jar --server.port=8090 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 30 --retry-delay 2 --retry-connrefused \
+            http://127.0.0.1:8090/api/students -o /dev/null
+          python3 tests/http_flow.py
+      - name: Save student-api
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: student-api
+          path: target/*.jar
+          if-no-files-found: error
+          retention-days: 7

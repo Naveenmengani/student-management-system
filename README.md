@@ -1,8 +1,16 @@
 # Student management API
 
+[![Build and tests](https://github.com/Naveenmengani/student-management-system/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Naveenmengani/student-management-system/actions/workflows/checks.yml)
+
 Update a student’s email and department, then fetch the record again to verify the changes. The API checks email format and rejects future birth dates.
 
 **Java 21 · Spring Boot · Spring Data JPA · Bean Validation · H2 / MySQL**
+
+### What to check
+
+A malformed email or a birth date of today or later returns `400`. A valid update keeps the same student ID. Deleting the record returns `204`. Reading the same ID afterwards returns `404`.
+
+[Controller](src/main/java/com/tatastrive/student/StudentController.java) · [HTTP test](tests/http_flow.py) · [OpenAPI](openapi.json)
 
 ## Run locally
 
@@ -51,3 +59,7 @@ curl http://127.0.0.1:8081/api/students
 The controller validates request records, the service manages transactions and the repository persists entities. See `StudentFlowTest` for the complete create, update, read and delete sequence.
 
 The [OpenAPI specification](openapi.json) documents the request and response types for the main routes. Import it into Swagger Editor or an API client to explore them.
+
+## Verified builds
+
+GitHub Actions builds the JAR, starts it with an empty H2 database and runs [HTTP checks](tests/http_flow.py) against it. The workflow saves the JAR after these checks pass. Open the [latest successful main run](https://github.com/Naveenmengani/student-management-system/actions/workflows/checks.yml?query=branch%3Amain+is%3Asuccess) while signed in to GitHub. Build downloads expire after seven days.
